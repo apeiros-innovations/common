@@ -71,7 +71,7 @@ pnpm = "12.21.0"
   "aqua:astral-sh/uv",
 ] }
 
-"npm:renovate" = { version = "44.256.0", allow_builds = [
+"npm:renovate" = { version = "45.0.2", allow_builds = [
   "re2",
 ], trust_policy_excludes = [
   "@yarnpkg/libzip@3.2.2",

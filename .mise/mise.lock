@@ -604,10 +604,10 @@ backend = "npm:oxlint"
 specifiers = ["1.94.0"]
 
 [[tools."npm:renovate"]]
-version = "44.256.0"
-aube = { path = "locks/npm-renovate/44.256.0~026f02c4", digest = "sha256:cc89da83612720696021c23b25817576bb7445ebfe5e37fbe8a6ecf43367e0cf" }
+version = "45.0.2"
+aube = { path = "locks/npm-renovate/45.0.2~026f02c4", digest = "sha256:0ae1e59eff81f40e5c2fd89bbd3d1e47ca27e7bb430df8a0e2779dae0a716977" }
 backend = "npm:renovate"
-specifiers = ["44.256.0"]
+specifiers = ["45.0.2"]
 
 [tools."npm:renovate".options]
 allow_builds = '["re2"]'
