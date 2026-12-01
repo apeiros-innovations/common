@@ -25,7 +25,7 @@ jobs:
           permission-issues: write
           permission-pull-requests: write
       - name: Maintain the release PR or publish its merged release
-        uses: release-please-oss/release-please-action@1412ef3f4ad9edcf7ed620f2f5bc173cf0afeae8  # v6.0.5
+        uses: release-please-oss/release-please-action@dc7c6ab50c1106e27d35c219397dd25711c1025b  # v7.0.0
         with:
           token: ${{ steps.app.outputs.token }}
           config-file: release-please-config.json
