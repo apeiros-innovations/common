@@ -1,5 +1,34 @@
 # Changelog
 
+## [3.0.0](https://github.com/apeiros-innovations/common/compare/v2.0.0...v3.0.0) (2026-12-05)
+
+
+### ⚠ BREAKING CHANGES
+
+* **mise:** update oxfmt to 0.81.0 ([#134](https://github.com/apeiros-innovations/common/issues/134))
+* **github-action:** Update action release-please-oss/release-please-action (v6.0.5 ➔ v7.0.0) ([#131](https://github.com/apeiros-innovations/common/issues/131))
+* **mise:** update renovate to 45.0.2 ([#128](https://github.com/apeiros-innovations/common/issues/128))
+* **mise:** update oxfmt to 0.80.0 ([#126](https://github.com/apeiros-innovations/common/issues/126))
+* **mise:** update oxfmt to 0.79.0 ([#120](https://github.com/apeiros-innovations/common/issues/120))
+* **mise:** update terraform-docs to 0.25.1 ([#115](https://github.com/apeiros-innovations/common/issues/115))
+
+### Features
+
+* **mise:** update oxfmt to 0.79.0 ([#120](https://github.com/apeiros-innovations/common/issues/120)) ([d8d4f58](https://github.com/apeiros-innovations/common/commit/d8d4f5815f64a70448e5a2a635e7e5c88d0d0a76))
+* **mise:** update oxfmt to 0.80.0 ([#126](https://github.com/apeiros-innovations/common/issues/126)) ([18a9ba1](https://github.com/apeiros-innovations/common/commit/18a9ba1b8b5c61e8fe3d3e3acc791ff6a8d920f3))
+* **mise:** update oxfmt to 0.81.0 ([#134](https://github.com/apeiros-innovations/common/issues/134)) ([6eff80b](https://github.com/apeiros-innovations/common/commit/6eff80b40b6db52a95056d024e7781062999faae))
+* **mise:** update terraform-docs to 0.25.1 ([#115](https://github.com/apeiros-innovations/common/issues/115)) ([bc5b7b9](https://github.com/apeiros-innovations/common/commit/bc5b7b918e4ba815e25d4ed679eb36a7724a66f6))
+
+
+### Miscellaneous Chores
+
+* **mise:** update renovate to 45.0.2 ([#128](https://github.com/apeiros-innovations/common/issues/128)) ([10fd28a](https://github.com/apeiros-innovations/common/commit/10fd28a8f0fce07aabedda6f06a410360ede1acf))
+
+
+### Continuous Integration
+
+* **github-action:** Update action release-please-oss/release-please-action (v6.0.5 ➔ v7.0.0) ([#131](https://github.com/apeiros-innovations/common/issues/131)) ([aa3a1e0](https://github.com/apeiros-innovations/common/commit/aa3a1e0056384b4db0ec6c558e4f44d02e3cf4e3))
+
 ## [2.0.0](https://github.com/apeiros-innovations/common/compare/v1.1.1...v2.0.0) (2026-11-13)
 
 
