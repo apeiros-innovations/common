@@ -74,7 +74,7 @@ module_has_configuration() {
 		\) \
 		-print \
 		-quit |
-		grep -q .
+		grep . >/dev/null
 }
 
 collect_module_directories() {
