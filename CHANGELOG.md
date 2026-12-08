@@ -1,5 +1,16 @@
 # Changelog
 
+## [4.0.0](https://github.com/apeiros-innovations/common/compare/v3.0.0...v4.0.0) (2026-12-08)
+
+
+### ⚠ BREAKING CHANGES
+
+* **mise:** update shellcheck to 0.12.0 ([#136](https://github.com/apeiros-innovations/common/issues/136))
+
+### Features
+
+* **mise:** update shellcheck to 0.12.0 ([#136](https://github.com/apeiros-innovations/common/issues/136)) ([d45cdcd](https://github.com/apeiros-innovations/common/commit/d45cdcdfe7d31494ac966fbe1a373dc8fc25780f))
+
 ## [3.0.0](https://github.com/apeiros-innovations/common/compare/v2.0.0...v3.0.0) (2026-12-08)
 
 
