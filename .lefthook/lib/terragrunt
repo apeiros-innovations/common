@@ -87,7 +87,7 @@ directory_has_opentofu_configuration() {
 		\) \
 		-print \
 		-quit |
-		grep -q .
+		grep . >/dev/null
 }
 
 guard_lockfile() {
