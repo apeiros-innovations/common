@@ -12,7 +12,7 @@ POETRY_VIRTUALENVS_IN_PROJECT = "true"
 POETRY_VIRTUALENVS_USE_POETRY_PYTHON = "false"
 
 [tools]
-python = "3.14.10"
+python = "3.14.11"
 node = "26.15.0"
 go = "1.27.5"
 dotnet = "10.0.401"
