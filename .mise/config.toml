@@ -19,7 +19,7 @@ dotnet = "10.0.401"
 pnpm = "12.26.0"
 
 # Common
-"npm:oxfmt" = "0.81.0"
+"npm:oxfmt" = "0.82.0"
 "npm:cspell" = "10.7.0"
 "npm:@commitlint/cli" = "21.3.0"
 "npm:@commitlint/config-conventional" = "21.3.0"
