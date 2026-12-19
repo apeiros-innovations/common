@@ -1,5 +1,16 @@
 # Changelog
 
+## [6.0.0](https://github.com/apeiros-innovations/common/compare/v5.0.0...v6.0.0) (2026-12-19)
+
+
+### ⚠ BREAKING CHANGES
+
+* **mise:** update betterleaks to 2.0.0 ([#149](https://github.com/apeiros-innovations/common/issues/149))
+
+### Miscellaneous Chores
+
+* **mise:** update betterleaks to 2.0.0 ([#149](https://github.com/apeiros-innovations/common/issues/149)) ([b7d2165](https://github.com/apeiros-innovations/common/commit/b7d216533ef6fcfd7df90a13b88c2603ef97cb73))
+
 ## [5.0.0](https://github.com/apeiros-innovations/common/compare/v4.0.0...v5.0.0) (2026-12-17)
 
 
