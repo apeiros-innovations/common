@@ -16,7 +16,7 @@ and repository checks. Add language or project presets alongside it:
 | [python](../lefthook.python.yaml) | Ruff fixes, formatting, and linting |
 | [django](../lefthook.django.yaml) | Django template formatting and linting |
 | [go](../lefthook.go.yaml) | Go formatting, linting, module metadata, tests, and vulnerabilities |
-| [container](../lefthook.container.yaml) | Dockerfile linting and scanning |
+| [container](../lefthook.container.yaml) | Droast with ShellCheck and Trivy for container builds |
 | [github](../lefthook.github.yaml) | Actionlint and Zizmor |
 | [helm](../lefthook.helm.yaml) | Helm documentation and linting |
 | [opentofu](../lefthook.opentofu.yaml) | OpenTofu formatting, documentation, locks, and validation |
@@ -60,6 +60,19 @@ release tag; a raw commit SHA cannot be used for its initial branch-based clone.
 Updating the Common hook release does not update the project's tool versions.
 Renovate can maintain those separately. The reusable CI workflows instead use
 Common's own locked tools.
+
+## Check container builds
+
+The container preset runs [Droast](https://github.com/immanuwell/dockerfile-roast)
+with required ShellCheck on staged Dockerfiles and Containerfiles. Trivy runs a
+separate configuration scan. Projects using the individual lint hook should
+select [lefthook/droast.yaml](../lefthook/droast.yaml).
+
+When upgrading, replace the previous Dockerfile linter in the consuming project's
+Mise configuration with `github:immanuwell/dockerfile-roast`. Keep
+`aqua:koalaman/shellcheck` and `aqua:aquasecurity/trivy` installed. Update the
+lockfile and run `mise x -- droast --no-roast --shellcheck required .` from the
+repository root. Put project-specific rules in `droast.toml`.
 
 ## Customize a check
 
