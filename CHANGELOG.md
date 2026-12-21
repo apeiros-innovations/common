@@ -1,5 +1,13 @@
 # Changelog
 
+## [6.0.1](https://github.com/apeiros-innovations/common/compare/v6.0.0...v6.0.1) (2026-12-21)
+
+
+### Bug Fixes
+
+* **ci:** pin the mise CLI and select the CI environment through mise-action ([84832ba](https://github.com/apeiros-innovations/common/commit/84832babfa572e1ded8279d53580fd03e7c542d3))
+* **ci:** pin the mise CLI for shared workflow installs ([#157](https://github.com/apeiros-innovations/common/issues/157)) ([84832ba](https://github.com/apeiros-innovations/common/commit/84832babfa572e1ded8279d53580fd03e7c542d3))
+
 ## [6.0.0](https://github.com/apeiros-innovations/common/compare/v5.0.0...v6.0.0) (2026-12-21)
 
 
