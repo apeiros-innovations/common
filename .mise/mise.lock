@@ -536,10 +536,10 @@ backend = "npm:cspell"
 specifiers = ["10.7.0"]
 
 [[tools."npm:markdownlint-cli2"]]
-version = "0.24.2"
-aube = { path = "locks/npm-markdownlint-cli2/0.24.2", digest = "sha256:811e6474b6f9928aeaedbd6defddeb899e490008d0711d88368cdf310ec51192" }
+version = "0.25.0"
+aube = { path = "locks/npm-markdownlint-cli2/0.25.0", digest = "sha256:190148a2d83bce0a37503a44e4b20065e36988d45cebd10369d40474d9addb33" }
 backend = "npm:markdownlint-cli2"
-specifiers = ["0.24.2"]
+specifiers = ["0.25.0"]
 
 [[tools."npm:oxfmt"]]
 version = "0.83.0"
