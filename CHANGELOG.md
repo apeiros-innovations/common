@@ -1,5 +1,24 @@
 # Changelog
 
+## [6.0.0](https://github.com/apeiros-innovations/common/compare/v5.0.0...v6.0.0) (2026-12-21)
+
+
+### ⚠ BREAKING CHANGES
+
+* **mise:** update markdownlint-cli2 to 0.25.0 ([#154](https://github.com/apeiros-innovations/common/issues/154))
+* **mise:** update uv to 0.14.0 ([#153](https://github.com/apeiros-innovations/common/issues/153))
+* **mise:** update betterleaks to 2.0.0 ([#149](https://github.com/apeiros-innovations/common/issues/149))
+
+### Features
+
+* **mise:** update markdownlint-cli2 to 0.25.0 ([#154](https://github.com/apeiros-innovations/common/issues/154)) ([9c76f28](https://github.com/apeiros-innovations/common/commit/9c76f286bb40fddba399967f00a5d449f3c8df4a))
+* **mise:** update uv to 0.14.0 ([#153](https://github.com/apeiros-innovations/common/issues/153)) ([bee12ff](https://github.com/apeiros-innovations/common/commit/bee12ff99954c536690d3d1cc88bca8535ae6469))
+
+
+### Miscellaneous Chores
+
+* **mise:** update betterleaks to 2.0.0 ([#149](https://github.com/apeiros-innovations/common/issues/149)) ([b7d2165](https://github.com/apeiros-innovations/common/commit/b7d216533ef6fcfd7df90a13b88c2603ef97cb73))
+
 ## [5.0.0](https://github.com/apeiros-innovations/common/compare/v4.0.0...v5.0.0) (2026-12-17)
 
 

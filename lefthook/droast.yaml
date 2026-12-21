@@ -5,17 +5,17 @@ pre-commit:
       skip: false
       group:
         jobs:
-          - name: hadolint
+          - name: droast
             glob:
               - "**/{Dockerfile,Containerfile}"
               - "**/{Dockerfile,Containerfile}.*"
-              - "**/*.{Dockerfile,Containerfile}"
-            run: mise x -- hadolint -- {staged_files}
+              - "**/*.{Dockerfile,dockerfile,Containerfile}"
+            run: mise x -- droast --no-roast --shellcheck required -- {staged_files}
             tags:
               - lint
               - container
               - dockerfile
-              - hadolint
+              - droast
               - ci
             file_types:
               - not symlink

@@ -46,6 +46,16 @@ jobs:
             .github/workflows/workflow-lint.yaml
             .github/zizmor.yaml
             .github/actions/lint-files/action.yaml
+            lefthook.container.yaml
+            lefthook/droast.yaml
+      - name: Select container hook test
+        id: container-hook
+        uses: $/.github/actions/lint-files
+        with:
+          files: |
+            lefthook.container.yaml
+            lefthook/droast.yaml
+            lefthook.base.yaml
       - name: Select Markdown lint
         id: markdownlint
         uses: $/.github/actions/lint-files
@@ -71,8 +81,59 @@ jobs:
           install_args: --locked node
           add_shims_to_path: false
           cache: false
+      - name: Regenerate dependency graphs for the tool update
+        if: github.event.pull_request.number == 145
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          unset MISE_ENABLE_TOOLS
+          mise install --locked aqua:astral-sh/uv
+          mise lock
+          mise lock --check
+      - name: Collect generated Mise locks for review
+        if: github.event.pull_request.number == 145
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: common-mise-locks
+          retention-days: 1
+          if-no-files-found: error
+          include-hidden-files: true
+          path: |
+            .mise/mise.lock
+            .mise/locks/npm-oxlint/
+            .mise/locks/npm-renovate/
+            .mise/locks/pipx-djlint/
+            .mise/locks/pipx-poetry/
+      - name: Require checked-in dependency graphs
+        if: github.event.pull_request.number == 145
+        run: test -z "$(git status --porcelain -- .mise)"
       - name: Check aggregation, readiness, and retry safety
         run: node --test tests/ci-gate/*.test.mjs tests/lint-files/*.test.mjs
+      - name: Test the container preset with staged Dockerfiles
+        if: steps.container-hook.outputs.any == 'true'
+        env:
+          MISE_ENABLE_TOOLS: aqua:evilmartians/lefthook,github:immanuwell/dockerfile-roast,aqua:koalaman/shellcheck
+          LEFTHOOK_CONFIG: .lefthook-test.yaml
+        shell: bash
+        run: |
+          mise install --locked
+          printf '%s\n' 'extends: [lefthook.base.yaml, lefthook.container.yaml]' > "$LEFTHOOK_CONFIG"
+          mise x -- lefthook dump > "$RUNNER_TEMP/hooks.yaml"
+          grep -q 'trivy dockerfile' "$RUNNER_TEMP/hooks.yaml"
+
+          mkdir -p fixture
+          printf '%s\n' 'FROM alpine:3.23' 'RUN echo "ok"' 'USER 1000' > fixture/Dockerfile
+          git add fixture/Dockerfile
+          mise x -- lefthook run pre-commit --tag droast
+
+          printf '%s\n' 'USER root' >> fixture/Dockerfile
+          git add fixture/Dockerfile
+          if mise x -- lefthook run pre-commit --tag droast > "$RUNNER_TEMP/rejected.log" 2>&1; then
+            echo 'The container preset accepted a final stage running as root'
+            exit 1
+          fi
+          grep 'DF002' "$RUNNER_TEMP/rejected.log"
   yamllint:
     needs: test
     if: needs.test.outputs.yamllint == 'true'

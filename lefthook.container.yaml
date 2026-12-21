@@ -1,4 +1,4 @@
 ---
 extends:
-  - lefthook/hadolint.yaml
+  - lefthook/droast.yaml
   - lefthook/trivy-dockerfile.yaml

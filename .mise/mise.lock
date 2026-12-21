@@ -236,53 +236,6 @@ checksum_source = "mise-versions"
 url = "https://github.com/gruntwork-io/terragrunt/releases/download/v1.2.4/terragrunt_darwin_arm64.tar.gz"
 url_api = "https://api.github.com/repos/gruntwork-io/terragrunt/releases/assets/827256001"
 
-[[tools."aqua:hadolint/hadolint"]]
-version = "2.15.1"
-backend = "aqua:hadolint/hadolint"
-specifiers = ["2.15.1"]
-
-[tools."aqua:hadolint/hadolint"."platforms.linux-arm64"]
-checksum = "sha256:f6198ef8090f404dbb771abfee086eb8c48ac177f30da7fd3510aca35b344b5d"
-url = "https://github.com/hadolint/hadolint/releases/download/v2.15.1/hadolint-linux-arm64"
-url_api = "https://api.github.com/repos/hadolint/hadolint/releases/assets/496546507"
-provenance = "github-attestations"
-
-[tools."aqua:hadolint/hadolint"."platforms.linux-arm64-musl"]
-checksum = "sha256:f6198ef8090f404dbb771abfee086eb8c48ac177f30da7fd3510aca35b344b5d"
-url = "https://github.com/hadolint/hadolint/releases/download/v2.15.1/hadolint-linux-arm64"
-url_api = "https://api.github.com/repos/hadolint/hadolint/releases/assets/496546507"
-provenance = "github-attestations"
-
-[tools."aqua:hadolint/hadolint"."platforms.linux-x64"]
-checksum = "sha256:c7187db94eeeeca956519a6af171adc31453941a1e777961f6e680f697c8c507"
-url = "https://github.com/hadolint/hadolint/releases/download/v2.15.1/hadolint-linux-x86_64"
-url_api = "https://api.github.com/repos/hadolint/hadolint/releases/assets/496546506"
-provenance = "github-attestations"
-
-[tools."aqua:hadolint/hadolint"."platforms.linux-x64-musl"]
-checksum = "sha256:c7187db94eeeeca956519a6af171adc31453941a1e777961f6e680f697c8c507"
-url = "https://github.com/hadolint/hadolint/releases/download/v2.15.1/hadolint-linux-x86_64"
-url_api = "https://api.github.com/repos/hadolint/hadolint/releases/assets/496546506"
-provenance = "github-attestations"
-
-[tools."aqua:hadolint/hadolint"."platforms.macos-arm64"]
-checksum = "sha256:5c09f3213f8e40406abe048233d985eebef336d4a6a20021be47fadb6cf480a2"
-url = "https://github.com/hadolint/hadolint/releases/download/v2.15.1/hadolint-macos-arm64"
-url_api = "https://api.github.com/repos/hadolint/hadolint/releases/assets/496546505"
-provenance = "github-attestations"
-
-[tools."aqua:hadolint/hadolint"."platforms.macos-x64"]
-checksum = "sha256:ffe9bb18b23d5ed1eae50237aecdbb523d016e96da0bd4e7aa432040acfc3fde"
-url = "https://github.com/hadolint/hadolint/releases/download/v2.15.1/hadolint-macos-x86_64"
-url_api = "https://api.github.com/repos/hadolint/hadolint/releases/assets/496546509"
-provenance = "github-attestations"
-
-[tools."aqua:hadolint/hadolint"."platforms.windows-x64"]
-checksum = "sha256:01d927294962b5387f9ead4f18679158452be4f17c765ad0bdffe5264b9c7b0a"
-url = "https://github.com/hadolint/hadolint/releases/download/v2.15.1/hadolint-windows-x86_64.exe"
-url_api = "https://api.github.com/repos/hadolint/hadolint/releases/assets/496546508"
-provenance = "github-attestations"
-
 [[tools."aqua:helm/helm"]]
 version = "4.3.2"
 backend = "aqua:helm/helm"
@@ -441,6 +394,23 @@ specifiers = ["10.0.401"]
 version = "1.0.103"
 backend = "dotnet:Microsoft.CST.DevSkim.CLI"
 specifiers = ["1.0.103"]
+
+[[tools."github:immanuwell/dockerfile-roast"]]
+version = "1.9.0"
+backend = "github:immanuwell/dockerfile-roast"
+specifiers = ["1.9.0"]
+
+[tools."github:immanuwell/dockerfile-roast"."platforms.linux-x64"]
+checksum = "sha256:0bc75a11d1b26a6fcd6848546b390ef2ae30efa49ee47a30702c27da529bd130"
+checksum_source = "mise-versions"
+url = "https://github.com/immanuwell/dockerfile-roast/releases/download/1.9.0/droast-linux-x86_64"
+url_api = "https://api.github.com/repos/immanuwell/dockerfile-roast/releases/assets/870276991"
+
+[tools."github:immanuwell/dockerfile-roast"."platforms.macos-arm64"]
+checksum = "sha256:cbbaf539326840cab120de8291f0528c36c729a15325c98401aaeb62fc262a5d"
+checksum_source = "mise-versions"
+url = "https://github.com/immanuwell/dockerfile-roast/releases/download/1.9.0/droast-macos-arm64"
+url_api = "https://api.github.com/repos/immanuwell/dockerfile-roast/releases/assets/870276992"
 
 [[tools.go]]
 version = "1.27.5"
