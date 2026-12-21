@@ -46,6 +46,16 @@ jobs:
             .github/workflows/workflow-lint.yaml
             .github/zizmor.yaml
             .github/actions/lint-files/action.yaml
+            lefthook.container.yaml
+            lefthook/droast.yaml
+      - name: Select container hook test
+        id: container-hook
+        uses: $/.github/actions/lint-files
+        with:
+          files: |
+            lefthook.container.yaml
+            lefthook/droast.yaml
+            lefthook.base.yaml
       - name: Select Markdown lint
         id: markdownlint
         uses: $/.github/actions/lint-files
@@ -73,6 +83,30 @@ jobs:
           cache: false
       - name: Check aggregation, readiness, and retry safety
         run: node --test tests/ci-gate/*.test.mjs tests/lint-files/*.test.mjs
+      - name: Test the container preset with staged Dockerfiles
+        if: steps.container-hook.outputs.any == 'true'
+        env:
+          MISE_ENABLE_TOOLS: aqua:evilmartians/lefthook,github:immanuwell/dockerfile-roast,aqua:koalaman/shellcheck
+          LEFTHOOK_CONFIG: .lefthook-test.yaml
+        shell: bash
+        run: |
+          mise install --locked
+          printf '%s\n' 'extends: [lefthook.base.yaml, lefthook.container.yaml]' > "$LEFTHOOK_CONFIG"
+          mise x -- lefthook dump > "$RUNNER_TEMP/hooks.yaml"
+          grep -q 'trivy dockerfile' "$RUNNER_TEMP/hooks.yaml"
+
+          mkdir -p fixture
+          printf '%s\n' 'FROM alpine:3.23' 'RUN echo "ok"' 'USER 1000' > fixture/Dockerfile
+          git add fixture/Dockerfile
+          mise x -- lefthook run pre-commit --tag droast
+
+          printf '%s\n' 'USER root' >> fixture/Dockerfile
+          git add fixture/Dockerfile
+          if mise x -- lefthook run pre-commit --tag droast > "$RUNNER_TEMP/rejected.log" 2>&1; then
+            echo 'The container preset accepted a final stage running as root'
+            exit 1
+          fi
+          grep 'DF002' "$RUNNER_TEMP/rejected.log"
   yamllint:
     needs: test
     if: needs.test.outputs.yamllint == 'true'
