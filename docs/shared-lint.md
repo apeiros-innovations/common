@@ -253,7 +253,10 @@ The selected Common release owns the linter versions, runtime versions, locks,
 and default configuration. Each workflow installs only its tools from Common's
 Mise manifest with `--locked`, then runs those installed binaries against the
 consumer checkout. The consumer does not need Mise configuration or Lefthook.
-Upgrading one Common workflow SHA upgrades that workflow's tools and defaults.
+The workflow pins the mise CLI separately from the action SHA and selects the
+`ci` environment through `mise_env`. Renovate groups both pins in its
+`mise setup` PR. Updating the Common workflow SHA brings those pins, tool
+versions and defaults to the consumer together.
 
 The workflows require only `contents: read`. Checkout does not persist
 credentials. Zizmor receives the read-only token for online audits; other
