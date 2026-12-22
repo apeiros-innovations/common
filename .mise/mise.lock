@@ -430,12 +430,6 @@ specifiers = ["45.42.0"]
 allow_builds = '["re2"]'
 trust_policy_excludes = '["@yarnpkg/libzip@3.2.2"]'
 
-[[tools."pipx:django-upgrade"]]
-version = "1.33.0"
-backend = "pipx:django-upgrade"
-specifiers = ["1.33.0"]
-uv = { path = "locks/pipx-django-upgrade/1.33.0", digest = "sha256:2f7fde51fe9d2651bf52a50a707c4cfbf9eb928f45d8e0585d62c98c5c83b81e" }
-
 [[tools."pipx:djlint"]]
 version = "1.54.9"
 backend = "pipx:djlint"
