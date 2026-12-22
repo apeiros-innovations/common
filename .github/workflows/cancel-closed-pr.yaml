@@ -2,7 +2,7 @@
 name: Cancel closed PR validation
 
 "on":
-  pull_request_target:  # zizmor: ignore[dangerous-triggers] -- No checkout, PR code, secrets or token permissions.
+  pull_request:
     types:
       - closed
 
