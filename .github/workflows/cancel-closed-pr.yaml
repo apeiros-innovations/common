@@ -1,0 +1,24 @@
+---
+name: Cancel closed PR validation
+
+"on":
+  pull_request_target:  # zizmor: ignore[dangerous-triggers] -- No checkout, PR code, secrets or token permissions.
+    types:
+      - closed
+
+permissions: {}
+
+# Share only ci.yaml's PR group. After a merge github.ref names the base branch.
+# https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency
+concurrency:
+  group: ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  cancel:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 1
+    steps:
+      - name: Finish PR cancellation
+        shell: bash
+        run: echo "Closed PR validation has been superseded."
