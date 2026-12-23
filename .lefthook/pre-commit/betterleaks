@@ -12,11 +12,6 @@ if [[ -z "$config" ]]; then
   config="$common_root/.betterleaks.toml"
 fi
 
-exec mise x -- \
-  betterleaks git . \
-  --config "$config" \
-  --pre-commit \
-  --staged \
-  --redact \
-  --verbose \
-  --no-banner
+# https://github.com/betterleaks/betterleaks/blob/v2.0.3/docs/scanning.md#caller-supplied-patches
+git diff --cached --no-ext-diff --no-textconv --no-color --src-prefix=a/ --dst-prefix=b/ |
+  mise x -- betterleaks stdin --git-diff --config "$config" --redact --no-banner

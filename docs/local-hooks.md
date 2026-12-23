@@ -61,6 +61,14 @@ Updating the Common hook release does not update the project's tool versions.
 Renovate can maintain those separately. The reusable CI workflows instead use
 Common's own locked tools.
 
+## Check staged changes for secrets
+
+The common preset requires Betterleaks 2.x for secret scanning. It sends the
+[staged Git patch](https://github.com/betterleaks/betterleaks/blob/v2.0.3/docs/scanning.md#caller-supplied-patches)
+to `betterleaks stdin --git-diff` and redacts findings. Only added lines in the
+index are scanned. The hook uses the project's `.betterleaks.toml`, then
+`.gitleaks.toml`, and falls back to Common's default rules.
+
 ## Check container builds
 
 The container preset runs [Droast](https://github.com/immanuwell/dockerfile-roast)

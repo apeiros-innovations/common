@@ -55,6 +55,17 @@ jobs:
             lefthook.container.yaml
             lefthook/droast.yaml
             lefthook.base.yaml
+      - name: Select Betterleaks hook test
+        id: betterleaks-hook
+        uses: $/.github/actions/lint-files
+        with:
+          files: |
+            .betterleaks.toml
+            .lefthook/lib/common.sh
+            .lefthook/pre-commit/betterleaks
+            lefthook.base.yaml
+            lefthook.common.yaml
+            lefthook/betterleaks.yaml
       - name: Select Markdown lint
         id: markdownlint
         uses: $/.github/actions/lint-files
@@ -108,6 +119,33 @@ jobs:
             exit 1
           fi
           grep 'DF002' "$RUNNER_TEMP/rejected.log"
+      - name: Test staged secret detection and redaction
+        if: steps.betterleaks-hook.outputs.any == 'true'
+        env:
+          MISE_ENABLE_TOOLS: aqua:evilmartians/lefthook,aqua:betterleaks/betterleaks
+          LEFTHOOK_CONFIG: .lefthook-test.yaml
+        shell: bash
+        run: |
+          mise install --locked
+          printf '%s\n' 'extends: [lefthook.common.yaml]' > "$LEFTHOOK_CONFIG"
+          printf -v token 'ghp_%s' 'aB3dE5fG7hI9jK1mN3pQ5rS7tU9vW1xY3zA5'
+          echo clean > staged.txt
+          git add staged.txt
+          echo "$token" > staged.txt
+          mise x -- lefthook run pre-commit --tag betterleaks
+
+          git add staged.txt
+          echo clean > staged.txt
+          log="$RUNNER_TEMP/betterleaks.log"
+          if mise x -- lefthook run pre-commit --tag betterleaks > "$log" 2>&1; then
+            echo 'Betterleaks accepted a staged synthetic token'
+            exit 1
+          fi
+          grep -q 'github-pat' "$log"
+          if grep -Fq "$token" "$log"; then
+            echo 'Betterleaks printed the unredacted token'
+            exit 1
+          fi
   yamllint:
     needs: test
     if: needs.test.outputs.yamllint == 'true'
