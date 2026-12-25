@@ -54,7 +54,7 @@ jobs:
           MISE_TRUSTED_CONFIG_PATHS: ${{ steps.files.outputs.common-directory }}
         with:
           working_directory: ${{ steps.files.outputs.common-directory }}
-          version: 2026.12.14
+          version: 2026.12.15
           mise_env: ci
           install_args: --locked aqua:koalaman/shellcheck
           cache: false
