@@ -51,6 +51,50 @@ test("unrelated pushes skip each linter despite existing matching files", (t) =>
   }
 });
 
+test("Dependabot changes select the full Zizmor scope and skip actionlint", (t) => {
+  const { root, base } = fixture(t, { ".github/actions/build/action.yml": "name: Build\n" });
+  const head = commit(root, { ".github/dependabot.yaml": "version: 2\n" });
+  assert.deepEqual(push(root, base, head, { linter: "actionlint" }), {
+    files: [],
+    reason: "unrelated-changes",
+  });
+  assert.deepEqual(push(root, base, head, { linter: "zizmor" }), {
+    files: [
+      "./.github/actions/build/action.yml",
+      "./.github/dependabot.yaml",
+      "./.github/workflows/ci.yaml",
+    ],
+    reason: "scope-changed",
+  });
+});
+
+test("each workflow linter watches its own configuration independently", (t) => {
+  const { root, base } = fixture(t);
+  const actionlint = commit(root, { ".github/actionlint.yaml": "{}\n" });
+  const zizmor = commit(root, { ".github/zizmor.yml": "rules: {}\n" });
+  for (const [before, after, selected, skipped] of [
+    [base, actionlint, "actionlint", "zizmor"],
+    [actionlint, zizmor, "zizmor", "actionlint"],
+  ]) {
+    assert.deepEqual(push(root, before, after, { linter: selected }), {
+      files: ["./.github/workflows/ci.yaml"],
+      reason: "dependencies-changed",
+    });
+    assert.deepEqual(push(root, before, after, { linter: skipped }).files, []);
+  }
+});
+
+test("a full scan still audits local actions after the last workflow is removed", (t) => {
+  const { root } = fixture(t, { ".github/actions/build/action.yaml": "name: Build\n" });
+  commit(root, { ".github/workflows/ci.yaml": null });
+  const options = { cwd: root, fullScan: true };
+  assert.deepEqual(planLint({ ...options, linter: "actionlint" }), { files: [], reason: "no-files" });
+  assert.deepEqual(planLint({ ...options, linter: "zizmor" }), {
+    files: ["./.github/actions/build/action.yaml"],
+    reason: "full-scan",
+  });
+});
+
 test("an affected scope includes unchanged peers and the entire multi-commit push", (t) => {
   const { root, base } = fixture(t);
   commit(root, { "README.md": "bad markdown\n" });
