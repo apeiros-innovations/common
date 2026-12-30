@@ -271,6 +271,37 @@ Common's CI calls the five workflows directly, without running the wrapper again
 Its YAML scope includes the new interfaces and the compatibility wrapper;
 expansion to other legacy YAML is a separate cleanup.
 
+### Choosing where to install actionlint and Zizmor
+
+Use the individual workflows when each check has its own required status.
+Before removing a consumer's mise pins, check its tasks, scripts and local
+hooks. For example, `lefthook.github.yaml` resolves actionlint, ShellCheck and
+Zizmor through the consumer's mise environment. Keep those local pins while
+the hooks use them.
+
+If a caller needs both tools in one job and has a single required status,
+use the following sequence.
+
+1. Run `lint-files` once per profile at the same pinned Common SHA. Keep each
+   `any` and `file-list` output separate. Skip setup if both scopes are empty.
+2. Select `aqua:kjanat/actionlint` and `aqua:koalaman/shellcheck` for actionlint,
+   and `aqua:zizmorcore/zizmor` for Zizmor. Set `MISE_ENABLE_TOOLS` to the
+   selected tools and run one locked install from `common-directory`. Use the
+   same trust path and CI environment as the [actionlint workflow](../.github/workflows/actionlint.yaml).
+3. Run each selected CLI in its own blocking step against its NUL-delimited
+   file list and matching configuration. Follow the [Zizmor workflow](../.github/workflows/zizmor.yaml)
+   for GitHub annotations and audit mode. Restrict the read-only audit token
+   to the online Zizmor step.
+
+To check both CLIs locally from a trusted Common checkout, run the offline
+smoke tests below. These tests exercise clean workflows, findings and invalid
+configuration. The Node-only selector suite covers empty scopes separately.
+
+```sh
+mise install --locked aqua:kjanat/actionlint aqua:koalaman/shellcheck aqua:zizmorcore/zizmor node
+mise exec -- node --test tests/lint-files/workflow-cli.mjs
+```
+
 ### Auditing private action dependencies
 
 GitHub's permission to download a private shared action does not give the
