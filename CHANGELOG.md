@@ -1,5 +1,16 @@
 # Changelog
 
+## [7.0.0](https://github.com/apeiros-innovations/common/compare/v6.0.2...v7.0.0) (2026-12-30)
+
+
+### ⚠ BREAKING CHANGES
+
+* **mise:** update oxfmt to 0.84.0 ([#167](https://github.com/apeiros-innovations/common/issues/167))
+
+### Features
+
+* **mise:** update oxfmt to 0.84.0 ([#167](https://github.com/apeiros-innovations/common/issues/167)) ([1173ed8](https://github.com/apeiros-innovations/common/commit/1173ed8392765ef6eecaf849dc52a2fc214315c4))
+
 ## [6.0.2](https://github.com/apeiros-innovations/common/compare/v6.0.1...v6.0.2) (2026-12-23)
 
 
