@@ -1,0 +1,49 @@
+---
+name: Assign issues
+
+on:
+  issues:
+    types: [opened]
+
+permissions: {}
+
+jobs:
+  assign:
+    if: github.repository_owner == 'apeiros-innovations' && !github.event.issue.assignees[0]
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: Read team membership with a scoped App token
+        id: members
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e  # v3.5.0
+        with:
+          client-id: ${{ secrets.BOT_CLIENT_ID || secrets.BOT_APP_ID }}
+          private-key: ${{ secrets.BOT_APP_PRIVATE_KEY }}
+          permission-members: read
+
+      - name: Assign unclaimed issues to the Founders team members
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3  # v9.0.0
+        env:
+          MEMBERS_TOKEN: ${{ steps.members.outputs.token }}
+        with:
+          script: |
+            const issue = { ...context.repo, issue_number: context.issue.number };
+            const members = getOctokit(process.env.MEMBERS_TOKEN);
+            const users = await members.paginate(members.rest.teams.listMembersInOrg, {
+              org: context.repo.owner, team_slug: 'founders', per_page: 100
+            });
+            const assignees = [...new Set(users.map(user => user.login.toLowerCase()))];
+            if (!assignees.length || assignees.length > 10) {
+              return core.setFailed('The founders team must have 1 to 10 members for issue assignment.');
+            }
+            // Recheck in case someone claimed or closed the issue while the job waited.
+            const { data } = await github.rest.issues.get(issue);
+            if (data.state !== 'open' || data.assignees.length) return;
+
+            const { data: updated } = await github.rest.issues.addAssignees({ ...issue, assignees });
+            const assigned = new Set(updated.assignees.map(user => user.login.toLowerCase()));
+            if (!assignees.every(login => assigned.has(login))) {
+              core.setFailed('GitHub did not assign every founder. Check repository access.');
+            }
